@@ -63,6 +63,7 @@ COSTOS_FIJOS = {  # estimaciones: reemplazar por los valores reales de Desarroll
 }
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+LOGO_DIR = os.path.join(OUT_DIR, "marca")  # logo aprobado (opción B)
 
 # ================================================================ FUENTES
 FD = "/usr/share/fonts/truetype"
@@ -312,7 +313,7 @@ def make_doc(path, title, cover_fn, header_label):
     def on_page(c, d):
         c.saveState()
         c.setFillColor(TEAL); c.rect(0, PAGE_H - 6, PAGE_W, 6, stroke=0, fill=1)
-        c.setFont("Body-B", 8.5); c.setFillColor(TEAL); c.drawString(M, PAGE_H - 0.5 * inch, MARCA.upper())
+        draw_logo(c, M - 3, PAGE_H - 0.5 * inch - 4, 15, "horizontal-color")
         c.setFont("Body", 8.5); c.setFillColor(GREY); c.drawRightString(PAGE_W - M, PAGE_H - 0.5 * inch, header_label)
         c.setStrokeColor(LINE); c.setLineWidth(0.6); c.line(M, 0.6 * inch, PAGE_W - M, 0.6 * inch)
         c.setFont("Body", 8); c.setFillColor(GREY)
@@ -360,6 +361,16 @@ def note_box(html, bg=SOFT, bar=TEAL):
     return t
 
 
+def draw_logo(c, x, y, height, variant="horizontal-blanco"):
+    """Dibuja el logo aprobado (PNG transparente) con la esquina inferior izquierda en (x, y)."""
+    from reportlab.lib.utils import ImageReader
+    img = ImageReader(os.path.join(LOGO_DIR, f"clinicas360-logo-{variant}.png"))
+    iw, ih = img.getSize()
+    w = height * iw / ih
+    c.drawImage(img, x, y, width=w, height=height, mask="auto")
+    return w
+
+
 def logo_text(c, x, y, size=50, color=colors.white):
     """Dibuja 'Clínicas' + '360' en color de acento."""
     c.setFont("Body-B", size); c.setFillColor(color)
@@ -395,7 +406,7 @@ def cover_catalog(c, d):
     x = M
     c.setFont("Body-B", 11); c.setFillColor(MINT)
     c.drawString(x, PAGE_H - 1.2 * inch, f"CATÁLOGO DE SERVICIOS {ANIO}  ·  CLÍNICAS DENTALES")
-    logo_text(c, x, PAGE_H - 4.3 * inch, 50)
+    draw_logo(c, x - 6, PAGE_H - 4.3 * inch - 4, 76)
     c.setFillColor(colors.white); c.setFont("Body", 19)
     c.drawString(x, PAGE_H - 4.75 * inch, "Su clínica dental agendando por WhatsApp 24/7")
     c.drawString(x, PAGE_H - 5.05 * inch, "y administrada desde un solo panel.")
@@ -847,7 +858,7 @@ def internal_cover(title, subtitle, items, footnote):
         c.setFillColor(RED); c.roundRect(M, PAGE_H - 1.25 * inch, 150, 22, 4, stroke=0, fill=1)
         c.setFillColor(colors.white); c.setFont("Body-B", 10)
         c.drawCentredString(M + 75, PAGE_H - 1.25 * inch + 7, "USO INTERNO - NO COMPARTIR")
-        logo_text(c, M, PAGE_H - 2.05 * inch, 22)
+        draw_logo(c, M - 3, PAGE_H - 2.05 * inch - 6, 32)
         c.setFillColor(colors.white); c.setFont("Body-B", 38); c.drawString(M, PAGE_H - 2.75 * inch, title)
         c.setFont("Body", 16); c.drawString(M, PAGE_H - 3.15 * inch, subtitle)
         c.setFont("Body-B", 13)
