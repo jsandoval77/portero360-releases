@@ -33,11 +33,11 @@ ANIO = "2026"
 
 PLANES = [
     dict(nombre="Conecta", precio=99, setup=149, top=False,
-         sub="Solo WhatsApp + Panel. El paciente agenda por WhatsApp y la clínica gestiona todo desde el Panel. Sin llamadas."),
+         sub="WhatsApp + Panel + redes automáticas: 2 publicaciones diarias y 1 video al mes. Sin llamadas."),
     dict(nombre="Profesional", precio=249, setup=299, top=True,
-         sub="Todo Conecta + recepcionista de voz, redes sociales y recuperación de pacientes."),
+         sub="Todo Conecta + recepcionista de voz, 4 publicaciones diarias y recuperación de pacientes."),
     dict(nombre="Clínica 360", precio=499, setup=499, top=False,
-         sub="Todo Profesional + videos, anuncios, atención bilingüe y gerente de cuenta."),
+         sub="Todo Profesional + 10 publicaciones diarias, más videos, anuncios, atención bilingüe y gerente de cuenta."),
 ]
 MIX = (0.60, 0.30, 0.10)  # mezcla esperada de clientes por plan
 
@@ -45,12 +45,13 @@ MIX = (0.60, 0.30, 0.10)  # mezcla esperada de clientes por plan
 # el gateway, Qwen y la PBX se tratan como costos FIJOS (tabla COSTOS_FIJOS).
 COSTOS_VAR = {
     "Soporte y ajustes del asistente (h x $10)": (15, 30, 50),
-    "Diseño y publicación de redes (h x $10)": (0, 40, 70),
-    "Edición de video (h x $10)": (0, 10, 40),
+    "Supervisión de redes automáticas (h x $10)": (10, 15, 30),
+    "Generación de imágenes y textos con IA (uso)": (3, 6, 15),
+    "Edición de video (h x $10)": (5, 10, 40),
     "Gestión de anuncios (h x $10)": (0, 0, 30),
     "Minutos de troncal SIP (aprox. $0,01/min)": (0, 5, 15),
     "Almacenamiento de adjuntos y respaldos": (1, 2, 4),
-    "Herramientas de video / avatar (uso)": (0, 3, 15),
+    "Herramientas de video / avatar (uso)": (1, 3, 15),
 }
 COSTOS_FIJOS = {  # estimaciones: reemplazar por los valores reales de Desarrollo Sitios CR SRL
     "Servidor(es) GPU para Qwen (texto + voz)": 300,
@@ -470,16 +471,16 @@ SERVICIOS = [
               "Información sobre opciones de financiamiento y pago en tractos.",
               "Felicitación de cumpleaños con un beneficio especial."],
          b="El paciente más barato de conseguir es el que ya conoce la clínica."),
-    dict(n="08", t="Redes Sociales",
-         q="Contenido profesional y constante en Facebook, Instagram y TikTok sin que el doctor tenga que pensar qué publicar.",
-         inc=["Calendario mensual de contenido que la clínica aprueba antes de publicar.",
-              "Diseños con la identidad de la clínica: consejos de salud oral, mitos y verdades, equipo, promociones.",
-              "Textos con llamado a la acción hacia el asistente de WhatsApp.",
-              "Publicación programada y fechas especiales (Día del Niño, regreso a clases, aguinaldo)."],
-         b="Una clínica visible y confiable en redes todos los meses."),
+    dict(n="08", t="Redes Sociales en Piloto Automático",
+         q="Publicaciones diarias en Facebook, Instagram y TikTok, creadas y programadas por nosotros para atraer pacientes.",
+         inc=["2, 4 o 10 publicaciones diarias según el plan, repartidas entre Facebook, Instagram y TikTok.",
+              "Criterio de ventas cada día: educar, generar confianza, promocionar un tratamiento y llamar a agendar.",
+              "Cada publicación lleva al asistente de WhatsApp, que responde y agenda al instante.",
+              "La clínica aprueba una vez al mes los temas y promociones; después todo se publica solo."],
+         b="Su clínica aparece todos los días en redes y cada publicación invita a agendar."),
     dict(n="09", t="Videos, Reels y TikToks",
          q="Videos cortos que generan confianza y atraen pacientes nuevos.",
-         inc=["Guiones listos para grabar en la clínica con el celular.",
+         inc=["1, 2 o 6 videos al mes según el plan, con guiones listos para grabar con el celular.",
               "Edición con subtítulos, música con licencia y logotipo.",
               "Avatar digital del doctor (plan Clínica 360, con su autorización por escrito).",
               "Videos que explican tratamientos y testimonios de pacientes (con permiso firmado)."],
@@ -549,8 +550,8 @@ FEATURES = [
     ("Recuperación de pacientes inactivos", CROSS, True, True),
     ("Seguimiento de presupuestos no aceptados", CROSS, True, True),
     ("Perfil de Google optimizado + respuesta a reseñas", CROSS, True, True),
-    ("Publicaciones en redes (diseño y programación)", CROSS, "12 por mes", "20 por mes"),
-    ("Videos / reels editados", CROSS, "2 por mes", "6 por mes"),
+    ("Publicaciones automáticas en redes (con criterio de ventas)", "2 por día", "4 por día", "10 por día"),
+    ("Videos / reels editados", "1 por mes", "2 por mes", "6 por mes"),
     ("Atención bilingüe (español / inglés)", CROSS, CROSS, True),
     ("Avatar digital del doctor para videos", CROSS, CROSS, True),
     ("Anuncios Meta / Google (inversión aparte)", CROSS, CROSS, True),
@@ -627,7 +628,7 @@ def build_catalog():
 
     # ---------- Servicios
     st += section_title("Servicios", "Lo que hacemos por su clínica",
-                        "Diez servicios que funcionan juntos. El plan Conecta incluye los servicios 1 al 5; "
+                        "Diez servicios que funcionan juntos. El plan Conecta incluye los servicios 1 al 5, 8 y 9; "
                         "los demás se suman con los planes Profesional y Clínica 360.")
     for s in SERVICIOS:
         st.append(service_block(s))
@@ -883,7 +884,7 @@ def build_internal():
         ["Voz (planes Profesional+)", "PBX propia + Qwen", "Fijo + troncal", "Costo variable solo en minutos de troncal SIP."],
         [f"Panel {MARCA}", "Desarrollo propio (CMS)", "Fijo (servidores)", "Multi-clínica y multi-especialidad. Ver documento de especificación."],
         ["Página de la clínica", f"Dentro de {MARCA}", "Fijo", "Cada clínica con su dirección: clinicas360.com/clinica."],
-        ["Redes sociales", "Canva, Metricool o similar", "Licencias + horas", "La mano de obra es el costo principal."],
+        ["Redes sociales", "Nano Banana (Gemini) + programador (Metricool o API de Meta / TikTok)", "Uso + licencias", "Generación y publicación automáticas; una persona revisa el calendario mensual y los mensajes."],
         ["Video", "CapCut, generador de avatar", "Licencias + horas", "Avatar solo con autorización escrita del doctor."],
     ]
     data = [[P(c, sCellW) for c in comp[0]]] + [[P(r[0], sCellB), P(r[1], sCell), P(r[2], sCell), P(r[3], sCellS)] for r in comp[1:]]
@@ -916,10 +917,10 @@ def build_internal():
         ("BACKGROUND", (0, n - 4), (-1, n - 3), SOFT), ("BACKGROUND", (0, n - 2), (-1, n - 1), TEAL)]),
         Spacer(1, 12), P("Lecturas clave", sH2)]
     st += bullets([
-        f"El plan <b>Conecta</b> casi no requiere mano de obra: es el producto que escala. Con margen de contribución "
-        f"de {marg[0] / precios[0] * 100:.0f} %, conviene empujarlo con fuerza como puerta de entrada.",
-        "Los planes con redes y video dependen de horas de trabajo: estandarice plantillas y guiones entre clínicas "
-        "de la misma especialidad para bajar las horas a la mitad.",
+        f"El plan <b>Conecta</b> ahora incluye 2 publicaciones diarias y 1 video al mes, y aun así mantiene un margen de "
+        f"contribución de {marg[0] / precios[0] * 100:.0f} %: es la puerta de entrada y conviene empujarlo con fuerza.",
+        "Las redes (2, 4 y 10 publicaciones diarias) solo son rentables si se generan y publican de forma automática: "
+        "use plantillas por especialidad y deje a una persona solo para aprobar el calendario y revisar.",
         "La <b>instalación</b> ($149 / $299 / $499) cubre la configuración inicial y filtra clientes poco serios: "
         "solo se regala con el plan anual.",
         f"El <b>Solo Panel</b> a $49 es una opción para clínicas que dicen \"no quiero un bot\": entran al ecosistema "
