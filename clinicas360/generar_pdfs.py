@@ -26,7 +26,7 @@ from reportlab.lib.fonts import addMapping
 MARCA = "Clínicas360"
 EMPRESA = "Desarrollo Sitios CR SRL"
 VERTICAL = "Dental"
-CONTACTO_WA = "+506 0000-0000"          # <- reemplazar
+CONTACTO_WA = "+506 8708-9887"
 CONTACTO_EMAIL = "info@clinicas360.com"  # <- confirmar
 CONTACTO_WEB = "www.clinicas360.com"     # <- confirmar
 ANIO = "2026"
@@ -541,7 +541,7 @@ FEATURES = [
     ("Asistente de WhatsApp con IA 24/7", "1.000 conv./mes", "2.500 conv./mes", "Ilimitado*"),
     (f"Panel {MARCA}: agenda, pacientes y bandeja", True, True, True),
     ("Profesionales en agenda / usuarios del Panel", "2 / 3", "5 / 8", "12 / ilimitados"),
-    ("Agenda, reprogramación y cancelación por WhatsApp", True, True, True),
+    ("Agenda, cambios y cancelación por WhatsApp", True, True, True),
     ("Recordatorios, confirmación y lista de espera", True, True, True),
     ("Pre-registro e indicaciones antes y después", True, True, True),
     (f"Página de la clínica en {MARCA} + agenda en línea", True, True, True),
@@ -550,11 +550,12 @@ FEATURES = [
     ("Recuperación de pacientes inactivos", CROSS, True, True),
     ("Seguimiento de presupuestos no aceptados", CROSS, True, True),
     ("Perfil de Google optimizado + respuesta a reseñas", CROSS, True, True),
-    ("Publicaciones automáticas en redes (con criterio de ventas)", "2 por día", "4 por día", "10 por día"),
+    ("Publicaciones en redes con criterio de ventas", "2 por día", "4 por día", "10 por día"),
     ("Videos / reels editados", "1 por mes", "2 por mes", "6 por mes"),
     ("Atención bilingüe (español / inglés)", CROSS, CROSS, True),
     ("Avatar digital del doctor para videos", CROSS, CROSS, True),
     ("Anuncios Meta / Google (inversión aparte)", CROSS, CROSS, True),
+    ("Facturación electrónica (en desarrollo)", CROSS, CROSS, "Próximamente"),
     ("Reportes", "Mensual", "Mensual + llamada", "Reunión estratégica"),
     ("Soporte", "WhatsApp, horario hábil", "Prioritario", "Gerente de cuenta"),
 ]
@@ -686,7 +687,7 @@ def build_catalog():
         ["Profesional adicional en agenda", "$15 /mes", "Incluye 2 usuarios adicionales del Panel."],
         ["Recepcionista de voz (para plan Conecta)", "$99 /mes", "300 minutos incluidos."],
         ["Minutos de voz adicionales", "$0,15 /min", "O paquete de 1.000 minutos por $120."],
-        ["Facturación electrónica integrada", "$15 /mes", "Comprobantes de Hacienda desde el Panel."],
+        ["Facturación electrónica integrada", "En desarrollo", "Aún no disponible. Se incluirá en el plan Clínica 360 cuando esté lista."],
         ["Migración desde otro sistema", "$99", "Pago único: pacientes y citas futuras."],
         ["Pack de 4 videos / reels extra", "$120", "Guion, edición y subtítulos."],
         ["Avatar digital del doctor", "$250", "Pago único. Requiere autorización por escrito."],
@@ -798,7 +799,7 @@ def build_catalog():
     st += section_title("Preguntas frecuentes", "Lo que nos suelen preguntar")
     faqs = [
         ("¿El plan Conecta contesta llamadas?",
-         "No. Conecta es solo WhatsApp y Panel. Si quiere que también se atiendan llamadas, puede subir al plan "
+         "No. Conecta incluye WhatsApp, el Panel y las publicaciones en redes, pero no llamadas. Si quiere que también se atiendan, puede subir al plan "
          "Profesional o agregar la recepcionista de voz por $99 al mes."),
         ("¿Puedo seguir usando mi número de WhatsApp actual?",
          "Sí. Conectamos el número de la clínica al asistente y la recepción puede seguir respondiendo desde el Panel."),

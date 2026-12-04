@@ -68,5 +68,5 @@ Asistente de WhatsApp desde $99 al mes, sin contrato de permanencia.
 - **Etiqueta de IA:** al subir cada imagen, active "Contenido generado por IA" en la configuración de la publicación.
 - **Link en el perfil:** ponga clinicas360.com en la bio de TikTok.
 - **Comentario fijado:** "¿Quiere verlo con su clínica? Escríbanos 'DEMO' 👇".
-- **WhatsApp de ventas:** cuando tenga el número real, agregue al final de cada texto "o escríbanos al +506 ____".
+- **WhatsApp de ventas:** puede agregar al final de cada texto "o escríbanos al +506 8708-9887".
 - **Precio:** el asistente de WhatsApp empieza en el plan Conecta ($99). No anunciar "desde $49" junto a "agenda sola por WhatsApp": ese plan no incluye el asistente.
